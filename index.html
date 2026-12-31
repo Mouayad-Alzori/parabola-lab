@@ -410,7 +410,7 @@ footer{color:var(--mute);font-size:13.5px;padding:16px 2px 0}
       <h3>Constants</h3>
       <div class="const" id="consts"></div>
       <p class="note" style="margin-top:12px">Fixed values: height of the barrel axis <i>H</i><sub>p</sub> = 227 mm, axis to muzzle <i>L</i> = 23 mm, free travel in the barrel <i>d</i> = 54.6 mm, spring mass <i>m</i><sub>s</sub> = 1.5 g, ball diameter 20 mm, <i>C</i><sub>d</sub> = 0.47, <i>ρ</i> = 1.2 kg/m³, <i>g</i> = 9.81 m/s².</p>
-      <p class="note" style="margin-top:8px">The spring stiffness, the efficiency and the ball masses are estimates until they are measured.</p>
+      <p class="note" style="margin-top:8px">The white and black balls were weighed. The spring stiffness, the efficiency and the other ball masses are estimates until they are measured.</p>
     </div>
   </div>
 </details>
@@ -446,16 +446,16 @@ const G=9.81, RAD=Math.PI/180, A_MIN=0, A_MAX=50;
 // From the CAD model that was printed, in metres. Distances start under the barrel axis and heights start at the track. The ruler starts P.zero farther on, at the start of the track: reading = distance - P.zero.
 // H: barrel axis, L: axis to muzzle, d: free travel of the ball after the spring stops, x0 to x1: track, gate1 and gate2: ball centre when a gate fires (muzzle = 0)
 const GEO={H:0.227, L:0.023, d:0.0546, ms:0.0015, yLand:0.013, D:0.02, gate1:-0.043, gate2:-0.018, x0:0.039, x1:0.839};
-const DEFAULTS={k:'147',eta:'0.6',mp:'12',pp:'6.1',masses:'1.2,2.4,3.6,6.9,10.6',notch:'17.9,21.9,25.9,29.9',hb:'6.5',zero:'39',cols:'White,Yellow,Red,Green,Black'};
+const DEFAULTS={k:'147',eta:'0.6',mp:'12',pp:'6.1',masses:'1.8,2.4,3.6,6.9,2.7',notch:'17.9,21.9,25.9,29.9',hb:'6.5',zero:'39',cols:'White,Yellow,Red,Green,Black'};
 const EARLIER={pp:'1.5',masses:'1.2,3.6,6.9,10.6',notch:'18,22,26,30'};     // first design: a browser may still hold these, and they are left out
-const SIX='1.2,2.4,3.6,5.2,6.9,10.6';                                                    // the drawer has five places: the list with six provisional masses is left out too
+const PROVISIONAL=['1.2,2.4,3.6,5.2,6.9,10.6','1.2,2.4,3.6,6.9,10.6'];                                                    // the drawer has five places: lists from before the white (1.8 g) and black (2.7 g) balls were weighed are left out too
 // how a ball is drawn: light, middle, dark, edge
 const SKIN={White:['#ffffff','#dfe5e9','#8f9ca6',''],Black:['#8b97a1','#2b3238','#07090b','#93a0aa'],Red:['#ff9a8e','#d62a20','#780d09',''],Yellow:['#fff3b0','#f1bd1a','#946600',''],Green:['#97efb4','#1f9a4b','#0a4c23',''],Blue:['#9ccaff','#1f6dd2','#0b336b',''],Orange:['#ffd0a0','#f07c1a','#8a3d00',''],Purple:['#d9b3ff','#7d3fc4','#3a1568',''],Pink:['#ffd3e4','#ea6a9d','#8c2a54',''],Grey:['#eef1f3','#9aa5ad','#4c565e','']};
 const names=s=>String(s).split(',').map(c=>c.trim()).filter(Boolean).map(c=>c[0].toUpperCase()+c.slice(1).toLowerCase()).map(c=>c==='Gray'?'Grey':c);
 const list=s=>String(s).split(',').map(Number).filter(n=>n>0);
 const VALID={k:v=>+v>0,eta:v=>+v>0,mp:v=>+v>=0,pp:v=>+v>=0,hb:v=>+v>=0,zero:v=>+v>=0&&+v<=100,masses:v=>list(v).length>0,cols:v=>names(v).length>0&&names(v).every(c=>SKIN[c]),notch:v=>list(v).length>0};
 // both pages keep the constants in the same place, so a change in one reaches the other
-function savedConstants(){ const s=store.get('plab-ctl1',{}); if(s.set!==2) for(const id in EARLIER) if(String(s[id]).replace(/\s/g,'')===EARLIER[id]) delete s[id]; if(String(s.masses).replace(/\s/g,'')===SIX) delete s.masses; return s; }
+function savedConstants(){ const s=store.get('plab-ctl1',{}); if(s.set!==2) for(const id in EARLIER) if(String(s[id]).replace(/\s/g,'')===EARLIER[id]) delete s[id]; if(PROVISIONAL.includes(String(s.masses).replace(/\s/g,''))) delete s.masses; return s; }
 function readConstants(){
   const saved={...savedConstants(),zero:store.get('plab-zero1',null),cols:store.get('plab-balls1',null)}, raw={};      // the calibration page rewrites the other constants, so the ruler's start and the colours have their own places
   for(const id in DEFAULTS){ const v=saved[id]; raw[id]=v!=null && String(v).trim()!=='' && VALID[id](v) ? String(v) : DEFAULTS[id]; }
@@ -491,7 +491,7 @@ function predict(th,xmm,m){
 }
 
 /* ---------- state ---------- */
-const S=Object.assign({bi:2,li:1,th:30},store.get('plab-lab1',{}));
+const S=Object.assign({bi:0,li:1,th:30},store.get('plab-lab1',{}));
 let trials=store.get('plab-trials1',[]); if(!Array.isArray(trials)) trials=[];
 // rm is kept from the barrel axis, z is the ruler's start it was made with. What was read on the ruler stays the same when the start is corrected
 function align(){ trials.forEach(t=>{ if(t.rm!=null) t.rm+=P.zero-(t.z??0); t.z=P.zero; }); }
