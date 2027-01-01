@@ -11,7 +11,8 @@ Team: Mouayad Alzori, Yousef Aljundabi, Khaled Bahamdan. Supervisor: Dr. Asad Al
 
 ## My part (Mouayad)
 
-- Took part in the design, then built and integrated the prototype
+- Came up with the concept and how it works: a spring-fired barrel aimed by a servo, infrared gates for launch speed, a laser beam for flight time, and a laser that marks the predicted landing point
+- Formed the team, assigned the tasks and followed the work to the end
 - Wired all the electronics: ESP32, two servos, IR gates, lasers and receiver
 - Uploaded the firmware and tested it on the launcher
 - Found and fixed bugs in the firmware and control page, including errors in AI-assisted code
@@ -49,6 +50,6 @@ Predicted ranges cover 16 to 66 cm over all balls, notches and angles.
 
 ## Status
 
-Designed, printed, wired and calibrated. The spring stiffness comes from a load test (about 500 N/m). The efficiency is still fitted to one approximate reading, so predictions are provisional until the planned test shots are recorded.
+Designed, printed, wired and calibrated. The spring stiffness comes from a load test and the coil count (about 500 N/m). The efficiency is still fitted to one approximate reading, so predictions are provisional until the planned test shots are recorded.
 
 Images above are CAD renders.
