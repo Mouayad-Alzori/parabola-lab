@@ -9,6 +9,13 @@ Team: Mouayad Alzori, Yousef Aljundabi, Khaled Bahamdan. Supervisor: Dr. Asad Al
 
 ![Parabola Lab launcher with its 80 cm track](images/launcher.jpg)
 
+## My part (Mouayad)
+
+- Took part in the design, then built and integrated the prototype
+- Wired all the electronics: ESP32, two servos, IR gates, lasers and receiver
+- Uploaded the firmware and tested it on the launcher
+- Found and fixed bugs in the firmware and control page, including errors in AI-assisted code
+
 ## How one shot works
 
 1. Choose the ball, the spring notch and the angle on the control page.
